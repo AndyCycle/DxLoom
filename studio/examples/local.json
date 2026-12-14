@@ -1,0 +1,11 @@
+{
+  "profile":"general",
+  "field":"自然语言诊断",
+  "steps":[
+    {"type":"filter","field":"text","op":"exclude","value":"家族史"},
+    {"type":"custom"},
+    {"type":"catalog"},
+    {"type":"review"}
+  ],
+  "dictionary":[{"text":"演示别称","cn":"E87.600","note":"模拟外部字典，仅演示导入与排序。"}]
+}

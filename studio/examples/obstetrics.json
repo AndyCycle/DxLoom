@@ -1,0 +1,10 @@
+{
+  "profile":"maternal",
+  "field":"产科合并症",
+  "steps":[
+    {"type":"maternal"},
+    {"type":"catalog","when":"missing"},
+    {"type":"model"},
+    {"type":"review","when":"always"}
+  ]
+}

@@ -1,0 +1,167 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DxLoom 诊织 · 工作流</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;background:#f4f6f8;color:#1d3741;--teal:#087969;--line:#dae4e5;--soft:#58727b}
+header,.row,nav,footer{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header,nav{background:white;border-bottom:1px solid var(--line);padding:14px 24px}
+header b{font-size:22px;letter-spacing:-.5px}header strong{font-size:17px}small,.muted{font-size:12px;color:var(--soft)}a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.space{flex:1}button,select,input,textarea{font:inherit;color:inherit;background:white;border:1px solid #cedbdd;border-radius:8px;padding:7px 11px;max-width:100%}
+button,select,summary{cursor:pointer}button:hover{border-color:var(--teal);color:var(--teal)}button.primary{color:white;background:#087969;border-color:#087969;font-weight:600;padding:9px 22px}button.primary:hover{background:#096459}button:disabled{opacity:.45;cursor:default}
+nav{padding:11px 24px}nav select{border-color:transparent;background:#f1f5f5}
+h2,h3,h4,p{margin:0}h2{font-size:17px}h3{font-size:15px;margin-bottom:9px}h4{font-size:14px}p{margin:5px 0 10px}
+main{display:grid;grid-template-columns:254px minmax(330px,1fr) minmax(380px,35%);min-height:calc(100vh - 173px)}
+aside,article{padding:20px;background:white;min-width:0;overflow-wrap:anywhere}aside{border-right:1px solid var(--line)}article{border-left:1px solid var(--line)}
+#canvas{background-image:radial-gradient(#cddbdc 1px,transparent 1px);background-size:17px 17px;padding:22px 16px}
+#canvas>div{max-width:450px;margin:auto}
+textarea{width:100%;resize:vertical;font:13px/1.7 Consolas,"Microsoft YaHei",sans-serif}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}.tile{display:flex;text-align:left;align-items:center;gap:10px;background:white;border:1px solid var(--line);margin-top:8px;width:100%;padding:10px 9px}
+.tile small,.node small{display:block}.ico{font:bold 13px/34px Consolas,monospace;text-align:center;min-width:34px;border-radius:9px;background:#e1f4ee;color:#07715c}
+.catalog,.input{background:#e5efff;color:#3564a6}.filter,.review{background:#fff0d9;color:#995a08}.model{background:#ede8fe;color:#7052ac}
+.node{display:flex;align-items:center;gap:12px;position:relative;border:1px solid #c9d9db;border-radius:12px;box-shadow:0 3px 6px #304e5510;background:white;padding:12px 14px;cursor:pointer;min-height:63px}
+.node.sel{border-color:var(--teal);box-shadow:0 0 0 3px #0988731c}.node.busy{border-color:#c7891f;background:#fff9ee}.node.over{outline:2px dashed #158b76}.node button{padding:2px 6px;border-color:transparent;color:#536a74}.node button:hover{background:#f3f7f7}
+.handle{cursor:grab;color:#8ca0a5;font-size:18px}.edge{height:26px;text-align:center;color:#798e95;position:relative}
+.edge:before{content:"";display:block;width:1px;background:#94aeb1;height:21px;margin:auto}.edge:after{content:"";border:4px solid transparent;border-top-color:#94aeb1;position:absolute;top:19px;left:calc(50% - 4px)}
+.tag{padding:3px 8px;border-radius:6px;color:#076b59;background:#def4ec;font-size:12px}.warn{background:#fff1d7;color:#945b12}
+label{display:block;margin:8px 0}label select,label input[type=text]{width:100%;margin-top:4px}
+details{margin-top:10px}summary{color:#15675f}
+#events{max-height:58vh;overflow:auto}#events details{border:1px solid var(--line);background:#fafcfc;border-radius:9px;padding:10px}
+#events p{font-size:13px}pre{white-space:pre-wrap;font:12px/1.5 Consolas,monospace;background:#edf2f3;padding:10px}
+code{font:600 14px Consolas,monospace;color:#076b59}#state{padding:8px 0;color:#97600a;min-height:36px}footer{background:white;border-top:1px solid var(--line);padding:9px 24px}#resultHdr{margin:13px 0}
+@media(max-width:1000px){main{grid-template-columns:240px 1fr}article{grid-column:1/-1}}@media(max-width:620px){main{display:block}nav,header,aside,article{padding:12px}.tile{width:100%}#canvas{padding:16px 10px}}
+</style>
+<header><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="42" height="42" role="img" aria-label="DxLoom">
+<rect width="64" height="64" rx="17" fill="#123c43"/>
+<g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M15 16H30C52 16 56 44 36 48H15V16" stroke="#cbf6e8"/>
+<path d="M12 37H23L29 26L35 38L40 30H53" stroke="#ffb967"/>
+</g><circle cx="52" cy="30" r="4" fill="#ffb967"/></svg><b>DxLoom</b><strong>诊织</strong><span style="color:#adc1c2">　/　</span><h2>编码工作流</h2><span class=space></span><span id=badge class=tag>本机运行</span><a href=/search>查规则与标准目录 ↗</a></header>
+<nav><select id=preset aria-label=流程模板><option value=maternal>母方 · 妊娠字典优先</option><option value=general>通用 · 目录检索</option><option value=custom>通用 · 自备字典</option><option value=newborn>新生儿 · 目录检索</option></select>
+<select id=profile aria-label=主体><option value=maternal>母方</option><option value=general>通用</option><option value=newborn>新生儿</option></select>
+<button id=load>导入流程</button><button id=save>保存流程</button><span class=space></span>
+<button id=export disabled>导出结果</button><button class=primary id=run>▶　运行流程</button></nav>
+<main>
+<aside><h3>模块库</h3><small>点击添加，拖动流程节点排序</small><div id=tools></div><hr>
+<h3>自备字典</h3><button id=dict>导入 JSON</button> <button id=clear>清除</button>
+<p id=ds class=muted></p><details><summary>查看字典格式</summary>每行需要 text 和至少一个有效目录编码。<pre>[{"text":"本地别称", "cn":"O42.900"}]</pre>导入字典将随流程一起导出。</details>
+</aside>
+<section id=canvas><div><div class=row style="margin-bottom:16px"><h3 style="margin:0">处理路径</h3><span id=count class=muted></span><span class=space></span><button id=reset>恢复模板</button></div><div id=path></div><p class=muted style="text-align:center;margin:15px 0">点击节点查看参数与中间结果</p></div></section>
+<article><div id=edit></div><div id=state role=status></div><hr style="margin:2px 0 14px"><div class=row id=resultHdr><h3 style="margin:0">运行记录</h3><span class=space></span><span class=tag id=phase>等待运行</span></div><div id=events></div></article>
+</main><footer><small id=version></small><span class=space></span><small>研究候选 · 人工复核 · 不写回病历</small></footer>
+<input type=file id=file hidden accept=".json,.jsonl,.txt">
+<script>
+const $=id=>document.getElementById(id),e=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let cfg,meta,chosen=-1,drag=-1,log=[],end,active=-2,busy=false
+let source='未足月胎膜早破\nGDM\n妊娠剧吐\n肝功能检查异常\n未见胎盘早剥',mode='产科合并症',remote=false,model=''
+const icons={input:'IN',filter:'IF',maternal:'M',custom:'D',catalog:'≡',model:'AI',review:'✓',output:'OUT'}
+const select=(arr,v)=>arr.map(i=>'<option '+(i[0]===v?'selected':'')+' value="'+e(i[0])+'">'+e(i[1])+'</option>').join('')
+function mark(s){$('state').textContent=s}
+function flush(){log=[];end=null;active=-2;$('export').disabled=true;mark('');results()}
+function refresh(){flush();draw();edit()}
+function template(){
+ const t=$('preset').value,p=t==='custom'?'general':t
+ cfg={profile:p,steps:(t==='maternal'?['maternal']:t==='custom'?['custom']:[]).concat(['catalog','model','review']).map(type=>({type})),dictionary:cfg?.dictionary||[]}
+ $('profile').value=p;chosen=-1;remote=false;refresh()
+}
+function add(type){
+ if(busy)return
+ let i=cfg.steps.findIndex(s=>s.type==='review')
+ if(['filter','maternal','custom'].includes(type))i=0
+ if(type==='catalog'){let j=cfg.steps.findIndex(s=>s.type==='model');if(j>=0)i=j}
+ if(i<0)i=cfg.steps.length
+ cfg.steps.splice(i,0,type==='filter'?{type,field:'text',op:'contains',value:''}:{type});chosen=i;refresh()
+}
+function move(i,to){if(busy||to<0||to>=cfg.steps.length||i<0)return;cfg.steps.splice(to,0,...cfg.steps.splice(i,1));chosen=to;refresh()}
+function draw(){
+ $('tools').innerHTML=Object.entries(meta.blocks).map(([k,a])=>'<button class=tile data-add="'+k+'" '+((k!=='filter'&&cfg.steps.some(s=>s.type===k))||(k==='maternal'&&cfg.profile!=='maternal')?'disabled':'')+'><span class="ico '+k+'">'+icons[k]+'</span><span><b>'+a[0]+'</b><small>'+a[1]+'</small></span><span class=space></span>＋</button>').join('')
+ $('ds').textContent=cfg.dictionary.length+' 条自备术语'
+ $('count').textContent=cfg.steps.length+' 个模块'
+ $('path').innerHTML=[{type:'input'},...cfg.steps,{type:'output'}].map((s,j)=>{
+ let i=j-1,k=s.type,ev=log[i],fixed=i<0||i>=cfg.steps.length
+ let sub=i<0?'每行一条 · 主体与断言检查':fixed?'结构化候选与复核原因':k==='filter'?(s.value?s.field+' · '+s.value:'请填写筛选条件'):k==='model'?(remote?model:'远程关闭 · 仅保留本地结果'):k==='review'?(s.when==='always'?'全部复核':'缺码或需确认'):s.when==='always'?'所有通过筛选的记录':i?'仅上游未命中':'优先匹配'
+ return (j?'<div class=edge></div>':'')+'<div tabindex=0 data-index="'+i+'" draggable="'+!fixed+'" class="node '+(chosen===i?'sel ':'')+(active===i?'busy':'')+'">'+(fixed?'':'<span class=handle>⠿</span>')+'<span class="ico '+k+'">'+icons[k]+'</span><div><h4>'+({input:'输入诊断',output:'输出结果'}[k]||meta.blocks[k][0])+'</h4><small>'+e(sub)+'</small></div><span class=space></span>'+(ev?'<span class=tag>'+ev.ran+' 条</span>':active===i?'<span class="tag warn">运行中</span>':'')+(fixed?'':'<span><button data-dir="-1" title="上移">↑</button><button data-dir="1" title="下移">↓</button><button data-dir="0" title="移除">×</button></span>')+'</div>'
+ }).join('')
+ document.querySelectorAll('.node').forEach(n=>{
+ const i=Number(n.dataset.index)
+ n.onclick=ev=>{if(busy)return;let dir=ev.target.dataset.dir;if(dir==='0'){cfg.steps.splice(i,1);chosen=-1;refresh()}else if(dir)move(i,i+Number(dir));else{chosen=i;draw();edit();results()}}
+ n.onkeydown=ev=>{if(ev.key==='Enter'&&ev.target===n)n.click()}
+ n.ondragstart=ev=>{drag=i;ev.dataTransfer.setData('text/plain',i)}
+ n.ondragover=ev=>{ev.preventDefault();n.classList.add('over')}
+ n.ondragleave=()=>n.classList.remove('over')
+ n.ondrop=ev=>{ev.preventDefault();n.classList.remove('over');move(drag,i);drag=-1}
+ })
+}
+function edit(){
+ const s=cfg.steps[chosen],k=s?.type
+ let html=''
+ if(chosen<0)html='<div class=row><h2>输入诊断</h2><span class=space></span><button id=read>导入文本</button></div><p class=muted>每行一个短语或一条 JSON，最多 200 条。纯文本按当前肯定诊断处理。</p><textarea rows=6 id=source>'+e(source)+'</textarea><label>来源字段<select id=field>'+select(['产科合并症','孕期风险项','手术适应症','自然语言诊断'].map(t=>[t,t]),mode)+'</select></label><details><summary>查看跨列输入示例</summary><pre>{"text":"早产","delivery":"剖宫产","onset":"自然临产","context":[]}</pre>字段可覆盖上方默认值。多项诊断请先拆开。</details>'
+ else if(!s)html='<h2>输出结果</h2><p class=muted>目录列表仅供查阅。研究推断与语义候选分开保存。</p>'
+ else {
+ html='<h2>'+meta.blocks[k][0]+'</h2><p>'+meta.blocks[k][1]+'</p>'
+ if(k==='filter')html+='<select data-key=field>'+select(Object.entries({text:'诊断',field:'来源字段',delivery:'分娩方式',conception:'受孕方式',onset:'临产方式',subject:'主体',profile:'场景',assertion:'断言',time:'时态'}),s.field)+'</select> <select data-key=op>'+select([['contains','包含'],['equals','等于'],['exclude','排除包含']],s.op)+'</select><label>匹配内容<input type=text data-key=value value="'+e(s.value)+'"></label>'
+ else if(k==='model')html+='<select id=model>'+select(meta.models.map(m=>[m,m]),model)+'</select><label><input type=checkbox id=remote '+(remote?'checked':'')+(meta.models.length?'':'disabled')+'> 允许本次调用方舟</label><p class=muted>'+(meta.models.length?'仅发送脱敏检索词及候选标题，不上传其他列。请勿输入身份信息。':'本机未配置模型，请用 --model 和环境变量启动。')+'</p>'
+ else html+='<label>执行范围<select data-key=when>'+select([['missing',k==='review'?'缺码或待核':'仅上游未命中'],['always',k==='review'?'全部复核':'所有通过筛选的记录']],s.when||'missing')+'</select></label>'
+ }
+ $('edit').innerHTML=html
+ if($('source')){
+ $('source').oninput=ev=>{source=ev.target.value;flush();draw()}
+ $('field').onchange=ev=>{mode=ev.target.value;flush();draw()}
+ $('read').onclick=()=>readFile(t=>{source=t;refresh()})
+ }
+ if($('remote')){
+ $('remote').onchange=ev=>{remote=ev.target.checked;flush();draw()}
+ $('model').onchange=ev=>{model=ev.target.value;flush();draw()}
+ }
+ $('edit').querySelectorAll('[data-key]').forEach(el=>el.oninput=()=>{s[el.dataset.key]=el.value;flush();draw()})
+}
+function results(){
+ let ev=log[chosen],rows=chosen<0?null:ev?.records||end
+ $('phase').textContent=busy?'处理中':ev?ev.ms+' ms':end?'已完成':'等待运行'
+ if(!rows){$('events').innerHTML='<p class=muted>运行后查看各步骤的输入、候选和拦截原因。</p>';return}
+ $('events').innerHTML='<p class=muted>'+rows.length+' 条记录　'+rows.filter(r=>r.status==='blocked').length+' 条拦截　'+rows.filter(r=>r.candidates.length||r.suggested.length).length+' 条有候选</p>'+rows.map((r,i)=>{
+ let values=r.candidates.map(v=>'<p><code>'+e(v.cn||'—')+'　/　'+e(v.mms||'—')+'</code><br>'+e(v.note)+'</p>').join('')
+ return '<details '+(i===0?'open':'')+'><summary>'+e(log.inputs?.[i]?.text)+'　<span class="tag '+(r.status==='blocked'?'warn':'')+'">'+({blocked:'已拦截',review:'待复核',conditional:'条件候选'}[r.status])+'</span></summary>'+values+'<p>'+e(r.reason)+'</p>'+(r.proxy?'<p>研究推断　'+e(r.proxy.id)+' · '+e(r.proxy.mms)+'</p>':'')+(r.suggested.length?'<p>模型建议　'+e(r.suggested.map(v=>v.code).join(' / '))+'</p>':'')+r.lookup.map(v=>'<p><code>'+e(v.code)+'</code>　'+e(v.title)+'</p>').join('')+'<small>'+e(r.trace.join(' · '))+'</small><details><summary>查看 JSON</summary><pre>'+e(JSON.stringify(r,null,2))+'</pre></details></details>'
+ }).join('')
+}
+async function run(){
+ if(busy)return
+ flush();busy=true;$('run').disabled=true;document.querySelectorAll('aside,nav,#edit').forEach(n=>n.inert=true)
+ try{
+ let records=source.split(/\r?\n/).map(t=>t.trim()).filter(Boolean).map(q=>({subject:cfg.profile,field:mode,assertion:'affirmed',time:'current',...(q.startsWith('{')?JSON.parse(q):{text:q})}))
+ let response=await fetch('/workflow',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({workflow:cfg,records,model,allow_remote:remote})})
+ if(!response.ok)throw Error((await response.json()).error)
+ let reader=response.body.pipeThrough(new TextDecoderStream()).getReader(),buf=''
+ while(true){
+ let chunk=await reader.read();if(chunk.done)break
+ buf+=chunk.value;let lines=buf.split('\n');buf=lines.pop()
+ for(let line of lines){
+ let v=JSON.parse(line)
+ if(v.error)throw Error(v.error)
+ if(v.type==='input'){log.inputs=v.records;mark(v.update_error||'正在运行…')}
+ if(v.type==='start'){active=v.index;chosen=active}
+ if(v.type==='step'){log[v.index]=v;active=-2}
+ if(v.type==='result'){end=v.records;chosen=cfg.steps.length;$('export').disabled=false;mark('运行完成 · '+v.version)}
+ draw();edit();results()
+ }
+ }
+ if(!end)throw Error('连接中断，未获取完整结果')
+ }catch(err){mark(err.message)}finally{
+ busy=false;remote=false;active=-2;document.querySelectorAll('aside,nav,#edit').forEach(n=>n.inert=false);$('run').disabled=false;draw();edit();results()
+ }
+}
+function download(name,v){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(v,null,2)],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function readFile(fn){let el=$('file');el.value='';el.onchange=async()=>{try{if(el.files.length)fn(await el.files[0].text())}catch(err){mark(err.message)}};el.click()}
+$('run').onclick=run
+$('save').onclick=()=>download('DxLoom.workflow.json',{...cfg,field:mode,model})
+$('export').onclick=()=>download('DxLoom.results.json',end.map((r,i)=>({...r,text:log.inputs[i].text})))
+$('dict').onclick=()=>readFile(t=>{let data=JSON.parse(t);if(!Array.isArray(data))throw Error('字典须为 JSON 数组');cfg.dictionary=data;if(!cfg.steps.find(s=>s.type==='custom'))add('custom');else refresh()})
+$('clear').onclick=()=>{cfg.dictionary=[];refresh()}
+$('load').onclick=()=>readFile(t=>{
+ let data=JSON.parse(t)
+ if(!Array.isArray(data.steps)||data.steps.length>16||!data.steps.every(s=>Object.hasOwn(meta.blocks,s.type))||!['maternal','general','newborn'].includes(data.profile)||!Array.isArray(data.dictionary||[]))throw Error('流程结构无效')
+ cfg={steps:data.steps,dictionary:data.dictionary||[],profile:data.profile};mode=data.field||'产科合并症';$('profile').value=cfg.profile;remote=false;chosen=-1
+ if(meta.models.includes(data.model))model=data.model;refresh()
+})
+$('profile').onchange=ev=>{cfg.profile=ev.target.value;if(cfg.profile!=='maternal')cfg.steps=cfg.steps.filter(s=>s.type!=='maternal');chosen=-1;remote=false;refresh()}
+$('preset').onchange=$('reset').onclick=template
+$('tools').onclick=ev=>{let b=ev.target.closest('[data-add]');if(b)add(b.dataset.add)}
+fetch('/modules').then(r=>r.json()).then(m=>{meta=m;model=m.models[0]||'';$('version').textContent=m.version+'　·　'+m.snapshot+'　·　WHO MMS 2025-01';$('badge').textContent=m.counts[0]+' 条规则 · '+m.counts[1].toLocaleString()+' 医保码 · '+m.counts[2].toLocaleString()+' MMS';template();if(m.update_error)mark(m.update_error)}).catch(err=>mark(err.message))
+</script></html>

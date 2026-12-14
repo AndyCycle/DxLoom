@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="246" viewBox="0 0 1100 246" role="img" aria-label="DxLoom 诊织 · Diagnosis coding workflows">
+ <defs>
+  <linearGradient id="bg" x2="1" y2="0.45"><stop stop-color="#0c2836"/><stop offset="1" stop-color="#12524f"/></linearGradient>
+  <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#c3f3df" opacity=".2"/></pattern>
+ </defs>
+ <rect width="1100" height="246" rx="22" fill="url(#bg)"/>
+ <path fill="url(#dots)" d="M525 8H1092V238H525Z"/>
+ <g transform="translate(46,55) scale(2.05)">
+ <rect width="64" height="64" rx="17" fill="#173f46" stroke="#568783" stroke-width=".8"/>
+ <g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M15 16H30C52 16 56 44 36 48H15V16" stroke="#cbf6e8"/>
+ <path d="M12 37H23L29 26L35 38L40 30H53" stroke="#ffb967"/>
+ </g><circle cx="52" cy="30" r="4" fill="#ffb967"/>
+ </g>
+ <g font-family="Segoe UI,Arial,Microsoft YaHei,sans-serif">
+ <text x="213" y="118" fill="white" font-size="68" font-weight="700" letter-spacing="-2">DxLoom</text>
+ <text x="490" y="115" fill="#cdf8e4" font-size="42" font-weight="600">诊织</text>
+ <text x="217" y="162" fill="#c3e9e1" font-size="18" letter-spacing="2">DIAGNOSIS CODING WORKFLOWS</text>
+ <g fill="none" stroke-linecap="round" stroke-width="3">
+ <path d="M690 124 H730 C780 124 763 68 821 68 H998" stroke="#74d9bc"/>
+ <path d="M690 124 H730 C780 124 763 180 821 180 H998" stroke="#ffbe73"/>
+ </g>
+ <circle cx="689" cy="124" r="12" fill="#102f37" stroke="#e8fffc" stroke-width="3"/>
+ <rect x="812" y="47" width="131" height="42" rx="12" fill="#0b343c" stroke="#74d9bc"/>
+ <rect x="812" y="159" width="131" height="42" rx="12" fill="#0b343c" stroke="#ffbe73"/>
+ <g font-size="18" text-anchor="middle" font-weight="600"><text x="877" y="75" fill="#aff1de">ICD-10</text><text x="877" y="187" fill="#ffd39d">ICD-11</text></g>
+ <circle cx="1000" cy="68" r="7" fill="#74d9bc"/><circle cx="1000" cy="180" r="7" fill="#ffbe73"/>
+ </g>
+</svg>

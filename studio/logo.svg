@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="42" height="42" role="img" aria-label="DxLoom">
+<rect width="64" height="64" rx="17" fill="#123c43"/>
+<g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M15 16H30C52 16 56 44 36 48H15V16" stroke="#cbf6e8"/>
+<path d="M12 37H23L29 26L35 38L40 30H53" stroke="#ffb967"/>
+</g><circle cx="52" cy="30" r="4" fill="#ffb967"/></svg>

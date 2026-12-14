@@ -1,0 +1,26 @@
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>诊断编码工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f6;color:#193645;font:15px/1.7 "Microsoft YaHei",sans-serif}main{max-width:1120px;margin:0 auto;padding:24px}header{background:#133a42;color:white}h1{font-size:26px;margin:0 0 5px}small{color:#58707c}header small{color:#b4dbd6}section,article{background:white;border:1px solid #dae5e7;padding:18px;border-radius:12px;margin:14px 0}input,select,button{font:inherit;padding:9px;border:1px solid #b9cece;border-radius:7px;color:inherit;background:white;max-width:100%}button{cursor:pointer;padding:9px 18px;color:#07665e}button:hover,.go{background:#07665e;color:white}div.bar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:10px 0}#q{flex:1;min-width:190px}h3{margin:4px 0 8px}b{color:#006b61}code{font-size:17px;color:#00665e}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pair div{background:#eff7f5;padding:12px;overflow-wrap:anywhere}summary{cursor:pointer;color:#16685e}#info{color:#935704}pre{white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:620px){.pair{grid-template-columns:1fr}main{padding:12px}}</style>
+<header><main><a href="/" style="color:#c0eade">← DxLoom 诊织 · 工作流</a><h1>诊断编码工作台</h1><small>中国医保 ICD-10　×　WHO ICD-11 MMS　 /　研究候选 · 不自动回填</small></main></header>
+<main><section><div class=bar><input id=q placeholder="输入诊断词、编码或规则编号" value="未足月胎膜早破"><button onclick="run('/search')">查字典</button><button class=go onclick="run('/code')">按场景编码</button></div>
+<div class=bar><select id=profile><option value=maternal>母方分娩记录</option><option value=general>通用诊断</option><option value=newborn>新生儿</option></select><select id=field><option>产科合并症</option><option>孕期风险项</option><option>手术适应症</option></select><select id=claim><option value=affirmed>当前肯定</option><option value=uncertain>待查</option><option value=negated>否定</option></select><label><input id=free type=checkbox>仅查标准目录</label></div>
+<details><summary>补充分娩背景及模型选项</summary><div class=bar><input id=delivery placeholder="分娩方式，如剖宫产"><input id=onset placeholder="自然临产 / 非自然临产 / 引产"><input id=conception placeholder="自然受孕 / 助孕"><input id=ctx placeholder="其他列诊断，用分号分隔"></div><label><input id=remote type=checkbox>允许已配置的方舟模型接收当前脱敏检索词及候选标题，仅用于目录排序</label></details></section>
+<div id=info></div><div id=result></div><small>医保官网 2026-12-14 核验 · MMS 2025-01 · 展开映射与主条目分开核实</small></main>
+<script>
+const $=s=>document.getElementById(s),e=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;')
+let seq=0
+async function run(path){
+let cur=++seq;$('info').textContent='正在查询…';$('result').innerHTML=''
+try{
+let x={text:$('q').value.trim(),field:$('field').value,subject:$('profile').value,profile:$('profile').value,assertion:$('claim').value,time:'current',delivery:$('delivery').value,onset:$('onset').value,conception:$('conception').value,context:$('ctx').value.split(/[;；]/).filter(Boolean),catalog_only:$('free').checked,allow_remote:$('remote').checked}
+let d=await (await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(x)})).json()
+if(cur!==seq)return
+if(d.error)throw Error(d.error)
+let rows=d.rules||d.candidates
+$('info').textContent=[d.update_error,d.version,d.reason,rows.length+' 条规则',({review:'待复核',conditional:'条件候选',blocked:'已拦截'})[d.status],...(d.trace||[])].filter(Boolean).join('　')
+let card=r=>'<article><small>'+e(r.id)+' · '+e(r.kind)+' · '+e(r.validation)+' · 原审核 '+e(r.prior_review)+'</small><h3>'+e(r.terms.join('、'))+'</h3><div class=pair>'+['cn','mms'].map(k=>'<div><small>'+(k=='cn'?'医保 ICD-10':'ICD-11 MMS')+'</small><br><code>'+e(r[k]||'留空')+'</code>　'+e(r[k+'_title'])+'</div>').join('')+'</div><p>'+e(r.note)+'</p></article>'
+let list=(name,a)=>a?.length?'<article><h3>'+name+'</h3>'+a.map(h=>'<p>'+e(h.system)+'　<code>'+e(h.code)+'</code>　'+e(h.title)+(h.exact?'　同名或同码':'')+'</p>').join('')+'</article>':''
+$('result').innerHTML=rows.map(card).join('')+(d.proxy?'<h3>仅研究推断</h3>'+card(d.proxy):'')+list('模型建议 · 待核',d.suggested)+list('目录检索 · 未核场景',d.catalog||d.lookup)+'<details><summary>结构化结果</summary><pre>'+e(JSON.stringify(d,null,2))+'</pre></details>'
+}catch(err){$('info').textContent=err.message}}
+$('q').onkeydown=ev=>{if(ev.key=='Enter')run('/search')};run('/search')
+</script></html>

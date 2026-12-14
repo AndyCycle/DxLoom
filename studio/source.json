@@ -1,0 +1,174 @@
+{
+ "source": "https://code.nhsa.gov.cn/search.html?sysflag=80",
+ "pdf_md5": "d43f8cae6d1fc137bf76dd679196e71d",
+ "chapters": [
+  {
+   "chapter": 1,
+   "title": "某些传染病和寄生虫病",
+   "date": "Mon, 14 Dec 2026 13:22:20 GMT",
+   "count": 2462,
+   "sha256": "e915557e48a45d855f9405b5a96de0c966ec6b2eef962a6f5f5bc5e1706936d3"
+  },
+  {
+   "chapter": 2,
+   "title": "肿瘤",
+   "date": "Mon, 14 Dec 2026 13:22:22 GMT",
+   "count": 3368,
+   "sha256": "a0f74ededefd8bd55f2634d4147b948092bfdb595dba5e8c77d933f68f4f23a4"
+  },
+  {
+   "chapter": 3,
+   "title": "血液及造血器官疾病和涉及免疫机制的某些疾患",
+   "date": "Mon, 14 Dec 2026 13:22:25 GMT",
+   "count": 557,
+   "sha256": "c7e7d8f89fad756af4c9a313f1ac133aee35850ea762d48280cfbef02cf101cb"
+  },
+  {
+   "chapter": 4,
+   "title": "内分泌、营养和代谢疾病",
+   "date": "Mon, 14 Dec 2026 13:22:26 GMT",
+   "count": 1668,
+   "sha256": "a041f45971fbe90e7834fb3a9a5705679258593d59aeb0651473b304cfe930b8"
+  },
+  {
+   "chapter": 5,
+   "title": "精神和行为障碍",
+   "date": "Mon, 14 Dec 2026 13:22:28 GMT",
+   "count": 814,
+   "sha256": "e43da11d3a65836a756ce4692bb50d2dbc8c4d3c2f3e35d2ffe9ca015a17ca38"
+  },
+  {
+   "chapter": 6,
+   "title": "神经系统疾病",
+   "date": "Mon, 14 Dec 2026 13:22:29 GMT",
+   "count": 1284,
+   "sha256": "704ac6a32f6fd074dec922b12202fbfc9799eaded6bfca71133de1866c46f4ba"
+  },
+  {
+   "chapter": 7,
+   "title": "眼和附器疾病",
+   "date": "Mon, 14 Dec 2026 13:22:31 GMT",
+   "count": 996,
+   "sha256": "d4c9986f45480c8c6873a7a6ff0b2f404ac39e84dca0e6aff56e51e2f7f8004b"
+  },
+  {
+   "chapter": 8,
+   "title": "耳和乳突疾病",
+   "date": "Mon, 14 Dec 2026 13:22:32 GMT",
+   "count": 243,
+   "sha256": "da5d9d175698783c3de16a70f80a7eddab77c0d39f32182d56f8baded562d263"
+  },
+  {
+   "chapter": 9,
+   "title": "循环系统疾病",
+   "date": "Mon, 14 Dec 2026 13:22:33 GMT",
+   "count": 2001,
+   "sha256": "5b1f244bc2210599c28d2ca1246c75e2f4bfaa1074a3290850d499fc5004c67f"
+  },
+  {
+   "chapter": 10,
+   "title": "呼吸系统疾病",
+   "date": "Mon, 14 Dec 2026 13:22:35 GMT",
+   "count": 894,
+   "sha256": "413bf91617d455922404ccb47e78d26cd0e6b0d4d522428e7be0cc0b660cbaab"
+  },
+  {
+   "chapter": 11,
+   "title": "消化系统疾病",
+   "date": "Mon, 14 Dec 2026 13:22:36 GMT",
+   "count": 2079,
+   "sha256": "0a3aa4071f9e63d15facb03312d3db38d1e4350f99a68a5bc9fd283d151c95b5"
+  },
+  {
+   "chapter": 12,
+   "title": "皮肤和皮下组织疾病",
+   "date": "Mon, 14 Dec 2026 13:22:38 GMT",
+   "count": 833,
+   "sha256": "df47cede212b11eb932a8ac4958243b37782634d3dd99e37fdac1bb867dcab7d"
+  },
+  {
+   "chapter": 13,
+   "title": "肌肉骨骼系统和结缔组织疾病",
+   "date": "Mon, 14 Dec 2026 13:22:39 GMT",
+   "count": 2068,
+   "sha256": "48d659002e97bb495cb3b1c02034437812788f642c4e0c1ca7c902bb15e3d4cb"
+  },
+  {
+   "chapter": 14,
+   "title": "泌尿生殖系统疾病",
+   "date": "Mon, 14 Dec 2026 13:22:40 GMT",
+   "count": 1238,
+   "sha256": "5dc3f8a84ed64f7ce848ab2f67c106f3a7cdfd1f5e54758a8cbaaa1c27c92430"
+  },
+  {
+   "chapter": 15,
+   "title": "妊娠、分娩和产褥期",
+   "date": "Mon, 14 Dec 2026 13:22:42 GMT",
+   "count": 1521,
+   "sha256": "efa3b6879edfe907456be46ef122c97a5bf894f9242be905e7e1fa9c625e2998"
+  },
+  {
+   "chapter": 16,
+   "title": "起源于围生期的某些情况",
+   "date": "Mon, 14 Dec 2026 13:22:43 GMT",
+   "count": 622,
+   "sha256": "ddcbfa0c8806a18ded5fa537acef07b26c34bcbe0e219aa904cd3302c97305c2"
+  },
+  {
+   "chapter": 17,
+   "title": "先天性畸形、变形和染色体异常",
+   "date": "Mon, 14 Dec 2026 13:22:44 GMT",
+   "count": 1940,
+   "sha256": "0e83a158d889aaebbd29d52a1e7065b80e006a066f016c2f00a9de616e04af93"
+  },
+  {
+   "chapter": 18,
+   "title": "症状、体征和临床与实验室异常所见，不可归类在他处者",
+   "date": "Mon, 14 Dec 2026 13:22:46 GMT",
+   "count": 871,
+   "sha256": "e59f589bb16d3509a690ade82ed2cf38d8dcee220faa23142132ead795088d3b"
+  },
+  {
+   "chapter": 19,
+   "title": "损伤、中毒和外因的某些其他后果",
+   "date": "Mon, 14 Dec 2026 13:22:47 GMT",
+   "count": 5089,
+   "sha256": "0299b889a7f4dcfee6c62168efbd475f70bdfab86ed80b43bb128cf8de0fd165"
+  },
+  {
+   "chapter": 20,
+   "title": "疾病和死亡的外因",
+   "date": "Mon, 14 Dec 2026 13:22:50 GMT",
+   "count": 1136,
+   "sha256": "34aeb54bcad17da8a989d13dc3b7c2f4bb0db434ba963fd290dec1935bd58d53"
+  },
+  {
+   "chapter": 21,
+   "title": "影响健康状态和与保健机构接触的因素",
+   "date": "Mon, 14 Dec 2026 13:22:51 GMT",
+   "count": 1580,
+   "sha256": "7ab9cb23b83c6bcd9c24d94f31a366b5c61fe3b58bc92a92d353f4f3f7f8caf2"
+  },
+  {
+   "chapter": 22,
+   "title": "用于特殊目的的编码",
+   "date": "Mon, 14 Dec 2026 13:22:53 GMT",
+   "count": 40,
+   "sha256": "51f88e4b210b59955173de6ec059dde6352e373f7af2ec3db5a4ed7a5a87a22e"
+  },
+  {
+   "chapter": 23,
+   "title": "肿瘤形态学",
+   "date": "Mon, 14 Dec 2026 13:22:53 GMT",
+   "count": 1494,
+   "sha256": "7ac3fbad459f21f240984e3beca8a5d18e65cbe863106fd09f8eeb83d18364aa"
+  }
+ ],
+ "date": "2026-12-14",
+ "snapshot": "NHSA-web-20261214",
+ "main_count": 33304,
+ "mapped_detail_url": "https://code.nhsa.gov.cn/jbzd/public/getIcdMapDetail.html",
+ "mapped_parent_count": 84,
+ "mapped_count": 106,
+ "mapping_scope": "partial"
+}
