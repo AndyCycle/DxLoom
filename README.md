@@ -4,7 +4,7 @@
   <a href="#启动工作台">快速开始</a>　·　
   <a href="studio/workflow-guide.md">工作流手册</a>　·　
   <a href="studio/评测报告.md">模型评测</a>　·　
-  <a href="LEGACY.md">原有批处理脚本</a>
+  <a href="studio/examples">流程模板</a>
 </p>
 
 **DxLoom 诊织** 将自然语言诊断整理成可追溯的医保 ICD-10 与 WHO ICD-11 编码候选。在浏览器里编排处理步骤，查看每条诊断在哪一步命中、被拦截或需要复核。保存后的流程也能交给 Python 或 Agent 批量运行。
@@ -15,12 +15,14 @@
 
 ## 启动工作台
 
-**Python 3.10+**　基础界面仅用标准库，无需方舟账号。Windows 可直接双击 [studio/start.cmd](studio/start.cmd)。
+**Windows**　[下载 DxLoom](https://github.com/AndyCycle/DxLoom/archive/refs/heads/main.zip)，解压后双击根目录的 [start.cmd](start.cmd)。需要 Python 3.10 或更高版本，基础工作台使用标准库，无需方舟账号。
+
+**命令行**　从仓库根目录启动工作台。
 
 ```bash
-git clone https://github.com/AndyCycle/gestational-icd11-diagnosis-mapping.git
-cd gestational-icd11-diagnosis-mapping/studio
-python server.py --open
+git clone https://github.com/AndyCycle/DxLoom.git
+cd DxLoom
+python dxloom.py --open
 ```
 
 打开 [本机工作台](http://127.0.0.1:8778/)，点击 **运行流程**。选中“妊娠字典”查看中间结果。再试一次“早产”，分别填写剖宫产与是否自然临产，观察哪些条件改变了候选。
@@ -39,9 +41,11 @@ python server.py --open
 
 初次启动附 **273 条妊娠场景规则和 421 个医保检索条目**，其中包括暂缓和保留原文的规则。公开版默认不含完整标准目录。加载 WHO 简表后，工作流可在医保规则命中时继续查找缺少的 MMS 候选。请先阅读下方数据条款。
 
-在 `studio` 目录中执行所需步骤，完成后重启服务。
+以下进阶操作均在 `studio` 目录中执行。导入完成后重启工作台。
 
 ```bash
+cd studio
+
 # 只加载 WHO 2025-01 中文简表
 python prepare_catalog.py
 
@@ -98,9 +102,10 @@ for event in job.events([case("胎膜早破"), case("否认子痫")]):
 | [engine.py](studio/engine.py) | 母方记录的字段条件与研究推断 |
 | [server.py](studio/server.py) | 本机服务、流式接口和字典热更新 |
 | [ark.py](studio/ark.py) | 火山方舟适配器 |
-| [LEGACY.md](LEGACY.md) | 原有清洗、映射、巡检与统计脚本的使用说明 |
 
-在 `studio` 运行 `python -m unittest test_system test_flow`。测试使用本地合成词，不需要外部模型。原项目脚本保留在仓库根目录，独立工作台不依赖旧工程数据路径。
+在 `studio` 运行 `python -m unittest test_system test_flow`。测试使用本地合成词，不需要外部模型。
+
+项目早期通过清洗、检索、人工校正和统计复查探索产科编码流程。[前期探索 Demo](demo/README.md) 保留了这段方法演变，工作台可独立运行。
 
 ## 数据与使用边界
 

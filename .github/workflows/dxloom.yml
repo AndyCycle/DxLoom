@@ -1,9 +1,9 @@
 name: DxLoom
 on:
   push:
-    paths: ["studio/**", ".github/workflows/dxloom.yml"]
+    paths: ["studio/**", "dxloom.py", "start.cmd", ".github/workflows/dxloom.yml"]
   pull_request:
-    paths: ["studio/**", ".github/workflows/dxloom.yml"]
+    paths: ["studio/**", "dxloom.py", "start.cmd", ".github/workflows/dxloom.yml"]
 permissions:
   contents: read
 jobs:
@@ -17,5 +17,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
+      - run: python dxloom.py --help
       - run: python -m unittest test_system test_flow
         working-directory: studio
